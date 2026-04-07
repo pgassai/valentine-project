@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: valentine-rolebinding
+  namespace: valentine
+subjects:
+  - kind: ServiceAccount
+    name: valentine-sa
+    namespace: valentine
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: valentine-role
